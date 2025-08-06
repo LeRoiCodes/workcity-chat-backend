@@ -136,5 +136,4 @@ module.exports = {
   validateUpdateUser,
   validateUpdateRole,
 //   validateStatusCheck,
-  
 };
