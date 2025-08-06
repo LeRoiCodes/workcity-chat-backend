@@ -58,31 +58,31 @@ const requireRole = (roles) => {
   };
 };
 
-// ✅ Middleware: Optional auth (no error if no/invalid token)
-const optionalAuth = async (req, res, next) => {
-  try {
-    const token = req.header('Authorization')?.replace('Bearer ', '');
+// // ✅ Middleware: Optional auth (no error if no/invalid token)
+// const optionalAuth = async (req, res, next) => {
+//   try {
+//     const token = req.header('Authorization')?.replace('Bearer ', '');
 
-    if (token) {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
-      const { rows } = await pool.query(
-        'SELECT id, username, email, role, first_name, last_name, avatar, is_online, last_seen, email_verified, push_notifications, email_notifications FROM users WHERE id = $1',
-        [decoded.userId]
-      );
+//     if (token) {
+//       const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
+//       const { rows } = await pool.query(
+//         'SELECT id, username, email, role, first_name, last_name, avatar, is_online, last_seen, email_verified, push_notifications, email_notifications FROM users WHERE id = $1',
+//         [decoded.userId]
+//       );
 
-      if (rows.length > 0) {
-        req.user = rows[0];
-      }
-    }
+//       if (rows.length > 0) {
+//         req.user = rows[0];
+//       }
+//     }
 
-    next();
-  } catch (_) {
-    next(); // Continue without blocking route
-  }
-};
+//     next();
+//   } catch (_) {
+//     next(); // Continue without blocking route
+//   }
+// };
 
 module.exports = {
   authMiddleware,
   requireRole,
-  optionalAuth
+//   optionalAuth
 };
